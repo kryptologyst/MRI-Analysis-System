@@ -1,0 +1,60 @@
+# @package _global_
+
+# Project configuration
+project_name: "MRI Analysis System"
+version: "1.0.0"
+description: "Medical imaging AI system for brain MRI analysis (research/educational use only)"
+
+# Data configuration
+data:
+  input_dir: "data/raw"
+  processed_dir: "data/processed"
+  batch_size: 8
+  num_workers: 4
+  image_size: [224, 224]
+  normalize: true
+  augment: true
+
+# Model configuration
+model:
+  name: "resnet18"  # Options: resnet18, efficientnet_b0, vit_base, convnext_tiny
+  num_classes: 2
+  pretrained: true
+  dropout: 0.1
+
+# Training configuration
+training:
+  epochs: 50
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  scheduler: "cosine"  # Options: cosine, step, plateau
+  patience: 10
+  early_stopping: true
+
+# Loss configuration
+loss:
+  name: "cross_entropy"  # Options: cross_entropy, focal, dice
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+
+# Evaluation configuration
+evaluation:
+  metrics: ["accuracy", "auc", "precision", "recall", "f1", "dice"]
+  save_predictions: true
+  save_attention_maps: true
+
+# Device configuration
+device:
+  auto_detect: true
+  fallback_order: ["cuda", "mps", "cpu"]
+
+# Logging configuration
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  tensorboard: true
+  wandb: false
+
+# Reproducibility
+seed: 42
+deterministic: true
